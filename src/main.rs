@@ -2,7 +2,9 @@ mod task;
 mod stats;
 mod ui;
 mod commands;
+mod storage;
 
+use storage::{load_tasks, save_tasks};
 use std::io;
 use task::Task;
 
@@ -20,7 +22,8 @@ use commands::{
 use stats::view_stats;
 
 fn main() {
-    let mut tasks:Vec<Task> = Vec::new();
+    let mut tasks: Vec<Task> = load_tasks();
+
 
    loop {
     main_menu();
@@ -39,5 +42,6 @@ fn main() {
     Ok(7)=> break,
     _=> println!("Invalid input!"),
 }
+save_tasks(&tasks); 
 }
 }
