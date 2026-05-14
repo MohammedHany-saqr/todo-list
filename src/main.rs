@@ -1,9 +1,21 @@
 use std::io::{self, Write};
 
+#[derive(PartialEq)]
+enum TaskStatus {
+    Pending,
+    Completed,
+}
+
 struct Task
 {
     content: String,
-    is_completed: bool,
+    is_completed: TaskStatus,
+}
+
+struct Stats
+{
+    completed: usize,
+    pending: usize,
 }
 
 
@@ -20,7 +32,8 @@ fn main() {
     Ok(3)=> edit_todo(&mut tasks),
     Ok(4)=> delete_todo(&mut tasks),
     Ok(5)=> view_pending_tasks(&tasks),
-    Ok(6)=> break,
+    Ok(6)=> view_stats(&tasks),
+    Ok(7)=> break,
     _=> println!("Invalid input!"),
 }
 }
@@ -29,13 +42,14 @@ fn main() {
 fn main_menu()
 {
     println!("\n\n----------------------- TODOS -----------------------");
-    println!("Enter number from 1 to 6 to choose an option:");
+    println!("Enter number from 1 to 7 to choose an option:");
     println!("1. View all todos");
     println!("2. Create a new todo");
     println!("3. Edit existing todo");
     println!("4. delete existing todo");
     println!("5. view pending tasks");
-    println!("6. Exit");
+    println!("6. view statistics");
+    println!("7. Exit");
     print!("> ");
     io::stdout().flush().expect("Failed to flush");
 }
@@ -54,14 +68,14 @@ fn read_input() -> String
 fn view_todos(todos:& Vec<Task>)
 {
     if todos.is_empty(){
-        println! ("Empty TODOS");
+        println! ("No tasks found");
     } 
     else{
         todos
     .iter()
     .enumerate()
     .for_each(|(index, task)| {
-        let status = if task.is_completed {
+        let status = if task.is_completed==TaskStatus::Completed {
             "Done"
         } else {
             "Not done"
@@ -82,7 +96,7 @@ fn add_todo(todos: &mut Vec<Task>)
     if !input_task.is_empty(){
         let task: Task = Task{
             content: input_task,
-            is_completed: false
+            is_completed: TaskStatus::Pending
         };
         todos.push(task);
     }
@@ -105,7 +119,14 @@ fn edit_todo(todos: &mut Vec<Task>)
             }
             else
             {
-                todos[num-1].is_completed= !todos[num-1].is_completed;
+                if todos[num-1].is_completed==TaskStatus::Completed
+                {
+                todos[num-1].is_completed= TaskStatus::Pending;
+                }
+                else
+                {
+                todos[num-1].is_completed= TaskStatus::Completed;
+                }
                 println!("Task updated successfully");
             }
         }
@@ -146,7 +167,8 @@ fn delete_todo(todos: &mut Vec<Task>)
 
 fn view_pending_tasks(todos: &Vec<Task>)
 {
-    let pending_tasks= todos.iter().filter(|task| !task.is_completed).count();
+    println!("\n----------- Pending tasks -----------");
+    let pending_tasks= todos.iter().filter(|task| task.is_completed==TaskStatus::Pending).count();
     if pending_tasks == 0
     {
         println!("No pending tasks");
@@ -155,8 +177,43 @@ fn view_pending_tasks(todos: &Vec<Task>)
     todos
         .iter()
         .enumerate()
-        .filter(|(_, task)| !task.is_completed)
+        .filter(|(_, task)| task.is_completed==TaskStatus::Pending)
         .for_each(|(index, task)| {
             println!("Task {}: {}", index + 1, task.content);
         });
+}
+
+fn calculate_stats(tasks: &Vec<Task>) -> Stats
+{
+    tasks.iter().fold(
+        Stats {
+            completed: 0,
+            pending: 0,
+        },
+
+        |mut stats, task| {
+
+            if task.is_completed== TaskStatus::Completed {
+                stats.completed += 1;
+            }
+            else {
+                stats.pending += 1;
+            }
+
+            stats
+        },
+    )
+}
+
+fn view_stats(tasks: &Vec<Task>)
+{
+    let stats = calculate_stats(tasks);
+
+    println!("\n----------- Statistics -----------");
+
+    println!("Completed tasks: {}", stats.completed);
+
+    println!("Pending tasks: {}", stats.pending);
+
+    println!("Total tasks: {}", stats.completed + stats.pending);
 }
