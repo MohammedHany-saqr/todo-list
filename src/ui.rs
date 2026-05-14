@@ -3,14 +3,15 @@ use std::io::{self, Write};
 pub fn main_menu()
 {
     println!("\n\n----------------------- TODOS -----------------------");
-    println!("Enter number from 1 to 7 to choose an option:");
-    println!("1. View all todos");
-    println!("2. Create a new todo");
-    println!("3. Edit existing todo");
-    println!("4. delete existing todo");
+    println!("Enter number from 1 to 8 to choose an option:");
+    println!("1. View all tasks");
+    println!("2. Create a new task");
+    println!("3. toggle existing task status");
+    println!("4. delete existing task");
     println!("5. view pending tasks");
     println!("6. view statistics");
-    println!("7. Exit");
+    println!("7. update task");
+    println!("8. Exit");
     print!("> ");
     io::stdout().flush().expect("Failed to flush");
 }

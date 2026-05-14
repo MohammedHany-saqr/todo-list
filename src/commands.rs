@@ -38,9 +38,9 @@ pub fn add_todo(todos: &mut Vec<Task>)
     }
 }
 
-pub fn edit_todo(todos: &mut Vec<Task>)
+pub fn toggle_todo_status(todos: &mut Vec<Task>)
 {
-    println!("Enter the number of the task you want to edit");
+    println!("Enter the number of the task you want to toggle");
      print!("> ");
      io::stdout()
      .flush()
@@ -117,4 +117,45 @@ pub fn view_pending_tasks(todos: &Vec<Task>)
         .for_each(|(index, task)| {
             println!("Task {}: {}", index + 1, task.content);
         });
+}
+
+pub fn update_todo(todos: &mut Vec<Task>)
+{
+    println!("Enter the number of the task you want to update");
+     print!("> ");
+     io::stdout()
+     .flush()
+     .expect("Failed to flush");
+    let mut input_task= read_input().parse::<usize>();
+    match input_task
+    {
+        Ok(num)=>{
+            if num == 0 || num > todos.len()
+            {
+                println!("Task does not exist");
+            }
+            else
+            {
+                println!("Enter the new content: ");
+                print!("> ");
+                io::stdout()
+                .flush()
+                .expect("Failed to flush");
+                let mut new_content= read_input();
+                if new_content.is_empty()
+                {
+                    println!("Task content can not be empty");
+                }
+                else
+                {
+                todos[num-1].content=new_content;
+                println!("Task updated successfully");
+                }
+            }
+        }
+      Err(err)=>{
+        println!("Error");
+        return;
+      }
+    }
 }
