@@ -14,6 +14,7 @@ A simple command line todo list application written in Rust.
 
 ## Project Structure
 
+```text
 src/
 ├── main.rs
 ├── commands.rs
@@ -21,6 +22,7 @@ src/
 ├── storage.rs
 ├── task.rs
 └── ui.rs
+```
 
 ## Run
 
