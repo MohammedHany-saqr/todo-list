@@ -18,7 +18,8 @@ fn main() {
     Ok(1)=> view_todos(& tasks),
     Ok(2)=> add_todo(&mut tasks),
     Ok(3)=> edit_todo(&mut tasks),
-    Ok(4)=> break,
+    Ok(4)=> delete_todo(&mut tasks),
+    Ok(5)=> break,
     _=> println!("Invalid input!"),
 }
 }
@@ -31,7 +32,8 @@ fn main_menu()
     println!("1. View all todos");
     println!("2. Create a new todo");
     println!("3. Edit existing todo");
-    println!("4. Exit");
+    println!("4. delete existing todo");
+    println!("5. Exit");
 }
 
 fn view_todos(todos:& Vec<Task>)
@@ -85,6 +87,32 @@ fn edit_todo(todos: &mut Vec<Task>)
             {
                 todos[num].is_completed= !todos[num].is_completed;
                 println!("Task updated successfully");
+            }
+        }
+      Err(err)=>{
+        println!("Error");
+        return;
+      }
+    }
+}
+
+fn delete_todo(todos: &mut Vec<Task>)
+{
+     println!("> ");
+    let mut plain_input_task = String::new();
+    io::stdin().read_line(&mut plain_input_task).expect("Failed to read your input");
+    let mut input_task= String::from(plain_input_task.trim()).parse::<usize>();
+    match input_task
+    {
+        Ok(num)=>{
+            if num<0 || num >= todos.len()
+            {
+                println!("Task does not exist");
+            }
+            else
+            {
+                todos.remove(num);
+                println!("Task deleted successfully");
             }
         }
       Err(err)=>{
