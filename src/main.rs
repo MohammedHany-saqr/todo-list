@@ -40,6 +40,17 @@ fn main_menu()
     io::stdout().flush().expect("Failed to flush");
 }
 
+fn read_input() -> String
+{
+    let mut input = String::new();
+
+    io::stdin()
+        .read_line(&mut input)
+        .expect("Failed to read input");
+
+    input.trim().to_string()
+}
+
 fn view_todos(todos:& Vec<Task>)
 {
     if todos.is_empty(){
@@ -67,12 +78,8 @@ fn add_todo(todos: &mut Vec<Task>)
     println!("Write your task:");
     print!("> ");
     io::stdout().flush().expect("Failed to flush");
-    let mut plain_input_task = String::new();
-    io::stdin()
-    .read_line(&mut plain_input_task)
-    .expect("Failed to read your input");
-    let mut input_task= String::from(plain_input_task.trim());
-    if input_task.len()!=0{
+    let mut input_task= read_input();
+    if !input_task.is_empty(){
         let task: Task = Task{
             content: input_task,
             is_completed: false
@@ -88,11 +95,7 @@ fn edit_todo(todos: &mut Vec<Task>)
      io::stdout()
      .flush()
      .expect("Failed to flush");
-    let mut plain_input_task = String::new();
-    io::stdin()
-    .read_line(&mut plain_input_task)
-    .expect("Failed to read your input");
-    let mut input_task= String::from(plain_input_task.trim()).parse::<usize>();
+    let mut input_task= read_input().parse::<usize>();
     match input_task
     {
         Ok(num)=>{
@@ -120,11 +123,7 @@ fn delete_todo(todos: &mut Vec<Task>)
      io::stdout()
      .flush()
      .expect("Failed to flush");
-    let mut plain_input_task = String::new();
-    io::stdin()
-    .read_line(&mut plain_input_task)
-    .expect("Failed to read your input");
-    let mut input_task= String::from(plain_input_task.trim()).parse::<usize>();
+    let mut input_task= read_input().parse::<usize>();
     match input_task
     {
         Ok(num)=>{
